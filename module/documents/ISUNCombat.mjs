@@ -223,8 +223,17 @@ export class ISUNCombat extends Combat {
   }
 
   /** @inheritDoc */
-  _onDeleteDescendantDocuments(...args) {
-    super._onDeleteDescendantDocuments(...args);
+  _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
+    /* A deleted holder frees the floor, and ISUNCombatant says so with
+     * `combatTurn: null` — which the server stores. Core applies a combatTurn
+     * to its own copy only when it is a number, so without this every client
+     * would keep the deleted holder's slot in its source while the server held
+     * null, and persistFloor would spend a write correcting a value that was
+     * already right where it mattered. */
+    if ((options?.combatTurn === null) && (this._source.turn !== null)) {
+      this.updateSource({ turn: null });
+    }
+    super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     this.#persistFloor();
   }
 

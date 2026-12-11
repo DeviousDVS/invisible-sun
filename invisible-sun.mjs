@@ -19,6 +19,7 @@ import {
 import { ISUNActor } from "./module/documents/ISUNActor.mjs";
 import { ISUNItem } from "./module/documents/ISUNItem.mjs";
 import { ISUNCombat } from "./module/documents/ISUNCombat.mjs";
+import { ISUNCombatant } from "./module/documents/ISUNCombatant.mjs";
 
 // ── Sheets ───────────────────────────────────────────────
 import { ISUNVislaeSheet } from "./module/sheets/ISUNVislaeSheet.mjs";
@@ -116,6 +117,7 @@ Hooks.once("init", () => {
     ISUNActor,
     ISUNItem,
     ISUNCombat,
+    ISUNCombatant,
     rollVenture,
     checkDepletion,
     ExperimentalDie,
@@ -447,6 +449,10 @@ Hooks.once("init", () => {
    * is core's invitation to roll one; ISUNCombat writes none, and the tracker
    * this system draws does not ask. */
   CONFIG.Combat.documentClass = ISUNCombat;
+  /* Its own class for one reason: when the combatant holding the floor is
+   * deleted, the floor comes free rather than passing to whoever sorts next.
+   * See ISUNCombatant. */
+  CONFIG.Combatant.documentClass = ISUNCombatant;
   CONFIG.Combat.initiative.formula = null;
   CONFIG.ui.combat = ActionTracker;
 

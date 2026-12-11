@@ -13,6 +13,23 @@ reserved for 1.0.0.
 
 ## [Unreleased]
 
+Verified against Foundry VTT 14.371.
+
+### Fixed
+
+- **A deleted floor holder frees the floor rather than passing it on.** Core
+  treats `Combat#turn` as a running order, so when the combatant whose turn it
+  is leaves, it hands the turn to whoever sorts next. In Action Mode `turn` is
+  the floor, and the floor is taken, never passed: handing it on gave narrative
+  control to somebody who had not asked — an NPC, or a character who had already
+  acted this round. This was latent until 14.370, whose fix to
+  `Combatant#_preDeleteOperation` (#14912) made the handoff start working. The
+  system's identity-based floor kept it looking free on every open client, but
+  the server stored the handoff, and only an active GM wrote it back — so with no
+  GM online, everyone who loaded the world afterwards found the floor with the
+  survivor. The floor now comes free in the same write as the deletion, as if the
+  holder had pressed Done.
+
 ## [0.2.0] — Green — 2026-10-25
 
 Built for Foundry VTT v14 (minimum 14.366, verified against 14.369).
