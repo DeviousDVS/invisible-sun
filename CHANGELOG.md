@@ -13,7 +13,9 @@ reserved for 1.0.0.
 
 ## [Unreleased]
 
-Verified against Foundry VTT 14.371.
+## [0.2.1] — Green — 2026-12-12
+
+Built for Foundry VTT v14 (minimum 14.366, verified against 14.371).
 
 ### Fixed
 
@@ -317,6 +319,7 @@ hand, you can.
 - **Enhancements outside Sortilege cannot be recorded.** A pool carries a single
   value, which is bene everywhere except Sortilege.
 
-[Unreleased]: https://github.com/DeviousDVS/invisible-sun/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/DeviousDVS/invisible-sun/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/DeviousDVS/invisible-sun/releases/tag/v0.2.1
 [0.2.0]: https://github.com/DeviousDVS/invisible-sun/releases/tag/v0.2.0
 [0.1.0]: https://github.com/DeviousDVS/invisible-sun/releases/tag/v0.1.0
